@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AutoParts Picker — Listings</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="wrap">
+    <h1><a href="./">AutoParts Picker</a></h1>
+    <p class="muted">Live eBay results via Cloudflare Pages Function.</p>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <form id="filters" class="filters">
+        <label>Category
+          <select name="category" id="category">
+            <option value="engines">Engines</option>
+            <option value="forcedinduction">Forced Induction</option>
+            <option value="transmissions">Transmissions</option>
+            <option value="wheels">Wheels</option>
+            <option value="tires">Tires</option>
+            <option value="suspension">Suspension</option>
+            <option value="brakes">Brakes</option>
+            <option value="exhaust">Exhaust</option>
+            <option value="intake">Intake</option>
+            <option value="electronics">Electronics</option>
+            <option value="lighting">Lighting</option>
+            <option value="interior">Interior</option>
+            <option value="exterior">Exterior</option>
+          </select>
+        </label>
+        <label>Region
+          <select name="region" id="region">
+            <option value="US">US</option>
+            <option value="UK">UK</option>
+            <option value="DE">DE</option>
+            <option value="AU">AU</option>
+            <option value="CA">CA</option>
+          </select>
+        </label>
+        <label>Search
+          <input name="q" id="q" type="search" placeholder="keywords...">
+        </label>
+        <label>Min price <input type="number" id="minPrice" min="0" step="1" placeholder="0"></label>
+        <label>Max price <input type="number" id="maxPrice" min="0" step="1" placeholder="10000"></label>
+        <label>Condition
+          <select id="condition">
+            <option value="">Any</option>
+            <option value="New">New</option>
+            <option value="Used">Used</option>
+            <option value="Manufacturer Refurbished">Manufacturer Refurbished</option>
+            <option value="Seller Refurbished">Seller Refurbished</option>
+          </select>
+        </label>
+        <label>Sort
+          <select id="sort">
+            <option value="BestMatch">Best Match</option>
+            <option value="PricePlusShippingLowest">Price + Shipping: Lowest</option>
+            <option value="PricePlusShippingHighest">Price + Shipping: Highest</option>
+            <option value="StartTimeNewest">Start Time: Newest</option>
+            <option value="EndTimeSoonest">End Time: Soonest</option>
+          </select>
+        </label>
+        <button type="submit">Apply</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div id="results" class="grid results"></div>
+      <div id="pager" class="pager"></div>
+    </section>
+  </main>
+
+  <script src="listing.js"></script>
+</body>
+</html>
